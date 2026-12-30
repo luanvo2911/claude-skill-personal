@@ -32,6 +32,7 @@
 - Không code trực tiếp trên `main`. Tạo branch riêng cho mỗi việc.
 - Chỉ commit, push, mở PR, merge hoặc deploy khi tôi yêu cầu đúng việc đó.
 - Commit nhỏ, theo Conventional Commits (`feat:`, `fix:`, `test:`...), trừ khi dự án có quy ước khác.
+- Không thêm `Co-Authored-By: Claude` hay bất kỳ dòng ghi công AI nào vào commit message. Quy tắc này thay cho hướng dẫn attribution mặc định của Claude Code.
 - Không đưa secret vào code, log hay commit. Dùng biến môi trường.
 - Hỏi trước khi xóa dữ liệu, force-push hoặc làm việc không hoàn tác được.
 

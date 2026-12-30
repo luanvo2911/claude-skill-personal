@@ -1,0 +1,127 @@
+# Claude Code cá nhân
+
+Cấu hình, skill và danh sách plugin tôi dùng với Claude Code trên Windows.
+
+| File | Nội dung |
+|---|---|
+| [CLAUDE.md](CLAUDE.md) | Hướng dẫn cá nhân áp dụng cho mọi dự án |
+| [skills/dev-flow/SKILL.md](skills/dev-flow/SKILL.md) | Skill `/dev-flow`: điều phối thiết kế, code, test, review, CI/CD và PR |
+
+## Cài đặt
+
+Cần có sẵn Git và Claude Code (app desktop hoặc CLI). Các lệnh `powershell` chạy trong PowerShell, các lệnh `/plugin` gõ trong Claude Code.
+
+### 1. Phần mềm
+
+```powershell
+winget install -e --id OpenJS.NodeJS.LTS
+winget install -e --id GitHub.cli
+```
+
+Mở terminal mới rồi đăng nhập GitHub:
+
+```powershell
+gh auth login
+```
+
+Thoát hẳn và mở lại Claude Code để nhận Node.js.
+
+### 2. CLAUDE.md và skill
+
+Các lệnh `Copy-Item` ghi đè `CLAUDE.md` cá nhân và skill `dev-flow` đang có trên máy.
+
+```powershell
+git clone https://github.com/luanvo2911/claude-skill-personal.git
+cd claude-skill-personal
+New-Item -ItemType Directory -Force "$HOME\.claude\skills\dev-flow" | Out-Null
+Copy-Item .\CLAUDE.md "$HOME\.claude\CLAUDE.md" -Force
+Copy-Item .\skills\dev-flow\SKILL.md "$HOME\.claude\skills\dev-flow\SKILL.md" -Force
+```
+
+### 3. Plugin
+
+Gõ từng lệnh. `anthropic-plugin-directory` có sẵn nên không cần thêm marketplace.
+
+```text
+/plugin marketplace add cursor/plugins
+/plugin marketplace add neondatabase/agent-skills
+/plugin marketplace add firebase/agent-skills
+
+/plugin install pstack@cursor-plugins
+/plugin install pr-review-toolkit@anthropic-plugin-directory
+/plugin install playwright@anthropic-plugin-directory
+/plugin install platform-ci-cd@anthropic-plugin-directory
+/plugin install neon-postgres@neon
+/plugin install firebase@firebase
+```
+
+Nếu dùng CLI, có thể chạy trong terminal bằng cách thay `/plugin` bằng `claude plugin`.
+
+### 4. Kiểm tra
+
+Mở phiên mới, gõ `/dev-flow` và xem lệnh có hiện trong danh sách gợi ý không. Neon và Figma cần đăng nhập ở lần dùng đầu.
+
+## Dùng `/dev-flow`
+
+Đặt lệnh ở đầu tin nhắn, viết yêu cầu ngay sau đó:
+
+```text
+/dev-flow build thêm chức năng đăng nhập bằng Google
+
+- Dùng thư viện auth đang có
+- Có integration test cho trường hợp token hết hạn
+```
+
+| Lệnh | Việc |
+|---|---|
+| `/dev-flow <yêu cầu>` | Cả quy trình |
+| `/dev-flow plan <yêu cầu>` | Thiết kế, không sửa code |
+| `/dev-flow build <yêu cầu>` | Thiết kế, code và test |
+| `/dev-flow test <yêu cầu>` | Unit, integration, E2E test |
+| `/dev-flow review` | Review, chỉ báo cáo |
+| `/dev-flow ci` | Tạo hoặc sửa pipeline |
+| `/dev-flow pr` | Review, sửa lỗi rồi chuẩn bị PR |
+
+Skill chỉ chạy khi gõ lệnh, và chỉ commit, push hoặc mở PR khi được yêu cầu.
+
+## Plugin đang dùng
+
+Cập nhật: 2026-12-30.
+
+| Plugin | Vai trò | `/dev-flow` dùng | Cần thêm |
+|---|---|---|---|
+| [pstack](https://github.com/cursor/plugins/tree/main/pstack) | Thiết kế, sửa bug, TDD, review sâu | Có | |
+| [pr-review-toolkit](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/pr-review-toolkit) | Agent review test, xử lý lỗi, kiểu dữ liệu, comment | Có | |
+| [playwright](https://github.com/anthropics/claude-plugins-official/tree/main/external_plugins/playwright) | Điều khiển trình duyệt, kiểm tra luồng web | Có | Node.js |
+| [platform-ci-cd](https://github.com/nitinjain999/platform-skills) | Viết, debug và kiểm tra bảo mật GitHub Actions, GitLab CI | Có | |
+| [neon-postgres](https://github.com/neondatabase/agent-skills) | Postgres, auth, storage, functions trên Neon | Không | Đăng nhập Neon |
+| [firebase](https://github.com/firebase/agent-skills) | Auth, Firestore, Hosting và các dịch vụ Firebase | Không | Node.js, đăng nhập Firebase |
+
+Plugin đồng bộ từ tài khoản claude.ai, bật ở phần cài đặt plugin của claude.ai thay vì bằng lệnh:
+
+- **figma**: đọc và tạo thiết kế Figma, chuyển thiết kế thành code. Cần đăng nhập Figma.
+- **game-ui-design**: thiết kế giao diện game.
+
+Mỗi plugin đang bật đều tốn thêm token ở mọi phiên. Nên tắt `neon-postgres` hoặc `firebase` khi dự án không dùng tới.
+
+Quản lý plugin trong terminal, cần Claude Code CLI:
+
+```text
+claude plugin update <plugin>@<marketplace>
+claude plugin disable <plugin>@<marketplace>
+claude plugin uninstall <plugin>@<marketplace>
+```
+
+## Cập nhật repo
+
+Claude Code đọc bản trong `~/.claude`, không đọc trực tiếp repo này, và hai bên không tự đồng bộ.
+
+- **Sửa trong repo:** chạy lại các lệnh `Copy-Item` ở bước 2 để áp dụng.
+- **Sửa trong `~/.claude`:** chép ngược về repo rồi commit:
+
+```powershell
+Copy-Item "$HOME\.claude\CLAUDE.md" .\CLAUDE.md -Force
+Copy-Item "$HOME\.claude\skills\dev-flow\SKILL.md" .\skills\dev-flow\SKILL.md -Force
+```
+
+Repo này công khai: không đưa secret hoặc thông tin riêng tư vào các file.
