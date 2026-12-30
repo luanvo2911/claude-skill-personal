@@ -57,7 +57,26 @@ Gõ từng lệnh. `anthropic-plugin-directory` có sẵn nên không cần thê
 
 Nếu dùng CLI, có thể chạy trong terminal bằng cách thay `/plugin` bằng `claude plugin`.
 
-### 4. Kiểm tra
+### 4. Tắt dòng ghi công của Claude
+
+Thêm khối `attribution` vào object ngoài cùng của `~/.claude/settings.json`, giữ nguyên các mục đang có:
+
+```json
+{
+  "attribution": {
+    "commit": "",
+    "pr": "",
+    "sessionUrl": false
+  }
+}
+```
+
+- `commit`, `pr`: bỏ dòng ghi công trong commit và mô tả PR.
+- `sessionUrl`: bỏ link phiên claude.ai khi dùng phiên web hoặc Remote Control.
+
+Phiên cloud không đọc file này. Nếu dùng cloud, thêm cùng khối vào `.claude/settings.json` trong repo của dự án.
+
+### 5. Kiểm tra
 
 Mở phiên mới, gõ `/dev-flow` và xem lệnh có hiện trong danh sách gợi ý không. Neon và Figma cần đăng nhập ở lần dùng đầu.
 
