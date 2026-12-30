@@ -1,31 +1,31 @@
 ---
 name: commit
-description: Tạo git commit với message hoàn toàn bằng tiếng Anh, đúng chuẩn Conventional Commits. Dùng khi người dùng yêu cầu commit, tách commit, hoặc viết hay sửa commit message, kể cả khi họ yêu cầu bằng tiếng Việt.
-argument-hint: "[ghi chú hoặc phạm vi cần commit]"
+description: Create git commits with messages written entirely in English that follow Conventional Commits. Use when the user asks to commit, split commits, or write or fix a commit message, even when they ask in Vietnamese or another language.
+argument-hint: "[notes or scope to commit]"
 ---
 
 # commit
 
-Ghi chú của người dùng, có thể trống: `$ARGUMENTS`
+User notes, may be empty: `$ARGUMENTS`
 
-Trả lời bằng ngôn ngữ của người dùng, nhưng **toàn bộ commit message phải là tiếng Anh**: subject, body và footer. Ghi chú bằng ngôn ngữ khác thì dịch ý sang tiếng Anh. Chỉ giữ nguyên tên riêng, định danh trong code và chuỗi được trích dẫn.
+Reply in the user's language, but **write the entire commit message in English**: subject, body and footer. Translate the meaning of notes written in another language. Keep only proper names, code identifiers and quoted strings as they are.
 
-## Quy trình
+## Process
 
-1. **Xem thay đổi.** Chạy `git status`, `git diff`, `git diff --staged` và `git log --oneline -10`. Đọc cả file mới chưa track. Không có gì để commit thì báo và dừng.
-2. **Xem quy ước của repo.** Nếu có cấu hình commitlint hoặc quy định trong `CONTRIBUTING.md`, `CLAUDE.md`, dùng đúng type, scope và độ dài ở đó. Lấy scope theo lịch sử commit. Lịch sử không theo chuẩn thì vẫn dùng Conventional Commits.
-3. **Chọn nội dung.**
-   - Đã có file staged: chỉ commit phần đó, trừ khi người dùng nói khác.
-   - Chưa có gì staged: stage từng file thuộc yêu cầu theo tên, không dùng `git add -A` hay `git add .`.
-   - Không stage `.env`, file build hoặc file tạm; để nguyên và nhắc trong báo cáo. Nếu phần sắp commit có chứa secret thì dừng và báo.
-   - Nhiều việc không liên quan nhau: tách thành nhiều commit, mỗi commit một mục đích.
-4. **Viết message** theo phần bên dưới, dựa trên diff thật, không đoán lý do mà diff hay người dùng không cho biết.
-5. **Commit.** Message một dòng dùng `git commit -m`. Message có body dùng `git commit -F -` với heredoc có nháy (`<<'EOF'`) trong Bash.
-6. **Kiểm tra** bằng `git log -1 --stat` và `git status`, rồi báo hash, message và phần chưa commit.
+1. **Look at the changes.** Run `git status`, `git diff`, `git diff --staged` and `git log --oneline -10`. Also read new untracked files. If there is nothing to commit, say so and stop.
+2. **Look at the repo's conventions.** If there is a commitlint config, or rules in `CONTRIBUTING.md` or `CLAUDE.md`, use the types, scopes and lengths defined there. Take scopes from the commit history. If the history does not follow the standard, still use Conventional Commits.
+3. **Choose the content.**
+   - If files are already staged, commit only those unless the user says otherwise.
+   - If nothing is staged, stage the files that belong to the request by name. Do not use `git add -A` or `git add .`.
+   - Do not stage `.env`, build output or temporary files; leave them as they are and mention them in the report. If the content about to be committed contains a secret, stop and report it.
+   - Split unrelated changes into separate commits, one purpose each.
+4. **Write the message** as described below, based on the actual diff. Do not guess at reasons that neither the diff nor the user gives.
+5. **Commit.** Use `git commit -m` for a one-line message. For a message with a body, use `git commit -F -` with a quoted heredoc (`<<'EOF'`) in Bash.
+6. **Check** with `git log -1 --stat` and `git status`, then report the hash, the message and anything left uncommitted.
 
-Nếu người dùng chỉ cần message, đưa message và không commit.
+If the user only wants a message, provide it and do not commit.
 
-## Định dạng
+## Format
 
 ```text
 <type>(<scope>)!: <description>
@@ -35,42 +35,42 @@ Nếu người dùng chỉ cần message, đưa message và không commit.
 <footer>
 ```
 
-`scope`, `!`, body và footer là tùy chọn.
+`scope`, `!`, body and footer are optional.
 
-| Type | Dùng khi |
+| Type | Use for |
 |---|---|
-| `feat` | Thêm tính năng cho người dùng |
-| `fix` | Sửa bug |
-| `docs` | Chỉ đổi tài liệu |
-| `style` | Chỉ đổi định dạng code, không đổi hành vi |
-| `refactor` | Đổi cấu trúc code, không thêm tính năng hay sửa bug |
-| `perf` | Cải thiện hiệu năng |
-| `test` | Thêm hoặc sửa test |
-| `build` | Hệ thống build, dependency |
-| `ci` | Cấu hình và script CI |
-| `chore` | Việc bảo trì không thuộc loại nào ở trên |
-| `revert` | Hoàn tác commit trước |
+| `feat` | A new feature for users |
+| `fix` | A bug fix |
+| `docs` | Documentation changes only |
+| `style` | Code formatting only, no behavior change |
+| `refactor` | Code restructuring that neither adds a feature nor fixes a bug |
+| `perf` | A performance improvement |
+| `test` | Adding or fixing tests |
+| `build` | Build system or dependencies |
+| `ci` | CI configuration and scripts |
+| `chore` | Maintenance that fits no type above |
+| `revert` | Reverting an earlier commit |
 
 **Subject**
 
-- Dùng thể mệnh lệnh: `add`, không phải `added` hay `adds`.
-- Chữ đầu của description viết thường, không có dấu chấm cuối.
-- Cố giữ cả dòng trong 50 ký tự, tối đa 72.
-- Nói cụ thể điều đã đổi. Tránh `update code`, `fix bug`, `misc changes`.
-- `scope` là một danh từ ngắn chỉ vùng code, ví dụ `auth`, `api`. Bỏ qua nếu không rõ.
+- Use the imperative mood: `add`, not `added` or `adds`.
+- Start the description in lowercase and do not end it with a period.
+- Aim for 50 characters for the whole line, 72 at most.
+- Be specific about what changed. Avoid `update code`, `fix bug`, `misc changes`.
+- `scope` is a short noun for the area of code, such as `auth` or `api`. Leave it out if it is unclear.
 
 **Body**
 
-- Chỉ thêm khi subject chưa đủ. Giải thích lý do và ảnh hưởng, không kể lại diff.
-- Cách subject một dòng trống, mỗi dòng tối đa 72 ký tự.
+- Add one only when the subject is not enough. Explain the reason and the impact; do not retell the diff.
+- Separate it from the subject with a blank line, and keep each line to 72 characters.
 
 **Footer**
 
-- Breaking change: thêm `!` trước dấu `:` và footer `BREAKING CHANGE: <what breaks and how to migrate>`.
-- Issue: `Closes #123` hoặc `Refs #123`, chỉ khi người dùng hoặc tên branch có nêu số đó.
-- Không thêm `Co-Authored-By` cho AI hay bất kỳ dòng ghi công AI nào.
+- Breaking change: add `!` before the `:` and a footer `BREAKING CHANGE: <what breaks and how to migrate>`.
+- Issue: `Closes #123` or `Refs #123`, only when the user or the branch name gives that number.
+- Do not add `Co-Authored-By` for an AI or any other AI attribution line.
 
-## Ví dụ
+## Examples
 
 ```text
 fix(auth): reject expired refresh tokens
@@ -86,10 +86,10 @@ instead of an array. Read results from the items field.
 Closes #123
 ```
 
-## Giới hạn
+## Limits
 
-- Chỉ commit khi người dùng đã yêu cầu commit. Không tự push.
-- Không dùng `--amend`, rebase hay sửa lịch sử khi chưa được yêu cầu.
-- Không dùng `--no-verify`. Hook fail thì xem lỗi: sửa nếu lỗi thuộc thay đổi đang commit, không thì báo người dùng.
-- Không sửa cấu hình git. Thiếu `user.name` hoặc `user.email` thì đưa lệnh để người dùng tự đặt.
-- Theo quy tắc branch trong `CLAUDE.md`. Đang ở branch mặc định mà quy tắc cấm commit thẳng thì tạo branch mới trước.
+- Commit only when the user has asked for a commit. Do not push on your own.
+- Do not use `--amend`, rebase or rewrite history unless asked.
+- Do not use `--no-verify`. If a hook fails, look at the error: fix it if it comes from the changes being committed, otherwise report it to the user.
+- Do not change the git config. If `user.name` or `user.email` is missing, give the user the command to set it.
+- Follow the branch rules in `CLAUDE.md`. If you are on the default branch and the rules forbid committing to it directly, create a new branch first.
