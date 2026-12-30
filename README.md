@@ -6,6 +6,7 @@ Cấu hình, skill và danh sách plugin tôi dùng với Claude Code trên Wind
 |---|---|
 | [CLAUDE.md](CLAUDE.md) | Hướng dẫn cá nhân áp dụng cho mọi dự án |
 | [skills/dev-flow/SKILL.md](skills/dev-flow/SKILL.md) | Skill `/dev-flow`: điều phối thiết kế, code, test, review, CI/CD và PR |
+| [skills/commit/SKILL.md](skills/commit/SKILL.md) | Skill `/commit`: tạo commit bằng tiếng Anh theo Conventional Commits |
 
 ## Cài đặt
 
@@ -28,14 +29,15 @@ Thoát hẳn và mở lại Claude Code để nhận Node.js.
 
 ### 2. CLAUDE.md và skill
 
-Các lệnh `Copy-Item` ghi đè `CLAUDE.md` cá nhân và skill `dev-flow` đang có trên máy.
+Các lệnh `Copy-Item` ghi đè `CLAUDE.md` cá nhân và hai skill `dev-flow`, `commit` đang có trên máy.
 
 ```powershell
 git clone https://github.com/luanvo2911/claude-skill-personal.git
 cd claude-skill-personal
-New-Item -ItemType Directory -Force "$HOME\.claude\skills\dev-flow" | Out-Null
+New-Item -ItemType Directory -Force "$HOME\.claude\skills\dev-flow", "$HOME\.claude\skills\commit" | Out-Null
 Copy-Item .\CLAUDE.md "$HOME\.claude\CLAUDE.md" -Force
 Copy-Item .\skills\dev-flow\SKILL.md "$HOME\.claude\skills\dev-flow\SKILL.md" -Force
+Copy-Item .\skills\commit\SKILL.md "$HOME\.claude\skills\commit\SKILL.md" -Force
 ```
 
 ### 3. Plugin
@@ -78,7 +80,7 @@ Phiên cloud không đọc file này. Nếu dùng cloud, thêm cùng khối vào
 
 ### 5. Kiểm tra
 
-Mở phiên mới, gõ `/dev-flow` và xem lệnh có hiện trong danh sách gợi ý không. Neon và Figma cần đăng nhập ở lần dùng đầu.
+Mở phiên mới, gõ `/dev-flow` và `/commit`, xem hai lệnh có hiện trong danh sách gợi ý không. Neon và Figma cần đăng nhập ở lần dùng đầu.
 
 ## Dùng `/dev-flow`
 
@@ -102,6 +104,15 @@ Mở phiên mới, gõ `/dev-flow` và xem lệnh có hiện trong danh sách g�
 | `/dev-flow pr` | Review, sửa lỗi rồi chuẩn bị PR |
 
 Skill chỉ chạy khi gõ lệnh, và chỉ commit, push hoặc mở PR khi được yêu cầu.
+
+## Dùng `/commit`
+
+```text
+/commit
+/commit chỉ commit phần đăng nhập
+```
+
+Message luôn bằng tiếng Anh, kể cả khi yêu cầu bằng tiếng Việt. Claude cũng tự dùng skill này khi được yêu cầu commit. Skill không tự push.
 
 ## Plugin đang dùng
 
@@ -141,6 +152,7 @@ Claude Code đọc bản trong `~/.claude`, không đọc trực tiếp repo nà
 ```powershell
 Copy-Item "$HOME\.claude\CLAUDE.md" .\CLAUDE.md -Force
 Copy-Item "$HOME\.claude\skills\dev-flow\SKILL.md" .\skills\dev-flow\SKILL.md -Force
+Copy-Item "$HOME\.claude\skills\commit\SKILL.md" .\skills\commit\SKILL.md -Force
 ```
 
 Repo này công khai: không đưa secret hoặc thông tin riêng tư vào các file.
