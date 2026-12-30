@@ -40,6 +40,13 @@ Copy-Item .\skills\dev-flow\SKILL.md "$HOME\.claude\skills\dev-flow\SKILL.md" -F
 Copy-Item .\skills\commit\SKILL.md "$HOME\.claude\skills\commit\SKILL.md" -Force
 ```
 
+Cài thêm hai skill GitHub từ nguồn gốc, cần đã chạy `gh auth login`:
+
+```powershell
+gh skill install cli/cli skills/gh --agent claude-code --scope user
+gh skill install github/awesome-copilot skills/github-release --agent claude-code --scope user
+```
+
 ### 3. Plugin
 
 Gõ từng lệnh. `anthropic-plugin-directory` có sẵn nên không cần thêm marketplace.
@@ -113,6 +120,19 @@ Skill chỉ chạy khi gõ lệnh, và chỉ commit, push hoặc mở PR khi đ�
 ```
 
 Message luôn bằng tiếng Anh, kể cả khi yêu cầu bằng tiếng Việt. Claude cũng tự dùng skill này khi được yêu cầu commit. Skill không tự push.
+
+## Skill GitHub
+
+Hai skill này không lưu trong repo. Cả hai cần GitHub CLI đã đăng nhập.
+
+| Skill | Vai trò | Cách dùng |
+|---|---|---|
+| [gh](https://github.com/cli/cli/tree/trunk/skills/gh) | Issue, PR, tìm kiếm, discussion, GitHub API | Yêu cầu bình thường, ví dụ "liệt kê issue đang mở" |
+| [github-release](https://github.com/github/awesome-copilot/tree/main/skills/github-release) | Chọn version, viết changelog, mở PR release | Gõ `/github-release` trong repo cần phát hành |
+
+`github-release` hỏi duyệt version và changelog, sau đó tự push branch và mở PR. Tạo tag và publish release vẫn làm bằng tay.
+
+Cập nhật bằng `gh skill update`.
 
 ## Plugin đang dùng
 
