@@ -146,8 +146,8 @@ Cập nhật: 2026-12-31.
 | [pr-review-toolkit](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/pr-review-toolkit) | Agent review test, xử lý lỗi, kiểu dữ liệu, comment | Có | |
 | [playwright](https://github.com/anthropics/claude-plugins-official/tree/main/external_plugins/playwright) | Điều khiển trình duyệt, kiểm tra luồng web | Có | Node.js |
 | [platform-ci-cd](https://github.com/nitinjain999/platform-skills) | Viết, debug và kiểm tra bảo mật GitHub Actions, GitLab CI | Có | |
-| [frontend-design](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/frontend-design) | Định hướng thẩm mỹ, màu, font và bố cục khi dựng giao diện | Không | |
-| [design](https://github.com/anthropics/knowledge-work-plugins/tree/main/design) | Góp ý thiết kế, kiểm tra accessibility, microcopy, design system | Không | |
+| [frontend-design](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/frontend-design) | Định hướng thẩm mỹ, màu, font và bố cục khi dựng giao diện | Có | |
+| [design](https://github.com/anthropics/knowledge-work-plugins/tree/main/design) | Góp ý thiết kế, kiểm tra accessibility, microcopy, design system | Có | |
 | [neon-postgres](https://github.com/neondatabase/agent-skills) | Postgres, auth, storage, functions trên Neon | Không | Đăng nhập Neon |
 | [firebase](https://github.com/firebase/agent-skills) | Auth, Firestore, Hosting và các dịch vụ Firebase | Không | Node.js, đăng nhập Firebase |
 
