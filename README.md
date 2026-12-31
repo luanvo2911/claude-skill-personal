@@ -60,6 +60,8 @@ Gõ từng lệnh. `anthropic-plugin-directory` có sẵn nên không cần thê
 /plugin install pr-review-toolkit@anthropic-plugin-directory
 /plugin install playwright@anthropic-plugin-directory
 /plugin install platform-ci-cd@anthropic-plugin-directory
+/plugin install frontend-design@anthropic-plugin-directory
+/plugin install design@anthropic-plugin-directory
 /plugin install neon-postgres@neon
 /plugin install firebase@firebase
 ```
@@ -136,7 +138,7 @@ Cập nhật bằng `gh skill update`.
 
 ## Plugin đang dùng
 
-Cập nhật: 2026-12-30.
+Cập nhật: 2026-12-31.
 
 | Plugin | Vai trò | `/dev-flow` dùng | Cần thêm |
 |---|---|---|---|
@@ -144,8 +146,12 @@ Cập nhật: 2026-12-30.
 | [pr-review-toolkit](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/pr-review-toolkit) | Agent review test, xử lý lỗi, kiểu dữ liệu, comment | Có | |
 | [playwright](https://github.com/anthropics/claude-plugins-official/tree/main/external_plugins/playwright) | Điều khiển trình duyệt, kiểm tra luồng web | Có | Node.js |
 | [platform-ci-cd](https://github.com/nitinjain999/platform-skills) | Viết, debug và kiểm tra bảo mật GitHub Actions, GitLab CI | Có | |
+| [frontend-design](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/frontend-design) | Định hướng thẩm mỹ, màu, font và bố cục khi dựng giao diện | Không | |
+| [design](https://github.com/anthropics/knowledge-work-plugins/tree/main/design) | Góp ý thiết kế, kiểm tra accessibility, microcopy, design system | Không | |
 | [neon-postgres](https://github.com/neondatabase/agent-skills) | Postgres, auth, storage, functions trên Neon | Không | Đăng nhập Neon |
 | [firebase](https://github.com/firebase/agent-skills) | Auth, Firestore, Hosting và các dịch vụ Firebase | Không | Node.js, đăng nhập Firebase |
+
+`design` khai báo sẵn MCP server cho Slack, Linear, Asana, Atlassian, Intercom và vài dịch vụ khác. Các skill chạy được mà không cần đăng nhập chúng. Hai server Gmail và Google Calendar luôn báo lỗi kết nối vì plugin để trống địa chỉ, có thể bỏ qua.
 
 Plugin đồng bộ từ tài khoản claude.ai, bật ở phần cài đặt plugin của claude.ai thay vì bằng lệnh:
 
