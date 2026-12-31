@@ -66,7 +66,12 @@ Gõ từng lệnh. `anthropic-plugin-directory` có sẵn nên không cần thê
 /plugin install antialgorithm@antialgorithm
 /plugin install neon-postgres@neon
 /plugin install firebase@firebase
+
+/plugin disable neon-postgres@neon
+/plugin disable firebase@firebase
 ```
+
+Hai lệnh cuối tắt Neon và Firebase ở cấp toàn máy để đỡ tốn token. Xem [cách bật trong từng dự án](#bật-neon-hoặc-firebase-trong-một-dự-án).
 
 Nếu dùng CLI, có thể chạy trong terminal bằng cách thay `/plugin` bằng `claude plugin`.
 
@@ -91,7 +96,7 @@ Phiên cloud không đọc file này. Nếu dùng cloud, thêm cùng khối vào
 
 ### 5. Kiểm tra
 
-Mở phiên mới, gõ `/dev-flow` và `/commit`, xem hai lệnh có hiện trong danh sách gợi ý không. Neon và Figma cần đăng nhập ở lần dùng đầu.
+Mở phiên mới, gõ `/dev-flow` và `/commit`, xem hai lệnh có hiện trong danh sách gợi ý không. Figma cần đăng nhập ở lần dùng đầu.
 
 ## Dùng `/dev-flow`
 
@@ -151,8 +156,8 @@ Cập nhật: 2026-12-31.
 | [frontend-design](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/frontend-design) | Định hướng thẩm mỹ, màu, font và bố cục khi dựng giao diện | Có | |
 | [design](https://github.com/anthropics/knowledge-work-plugins/tree/main/design) | Góp ý thiết kế, kiểm tra accessibility, microcopy, design system | Có | |
 | [antialgorithm](https://github.com/mankidev/antialgorithm) | Tránh ý tưởng rập khuôn khi đặt tên, viết slogan, làm poster, landing page | Không | Python 3; kiểm tra SVG cần thêm Pillow và CairoSVG |
-| [neon-postgres](https://github.com/neondatabase/agent-skills) | Postgres, auth, storage, functions trên Neon | Không | Đăng nhập Neon |
-| [firebase](https://github.com/firebase/agent-skills) | Auth, Firestore, Hosting và các dịch vụ Firebase | Không | Node.js, đăng nhập Firebase |
+| [neon-postgres](https://github.com/neondatabase/agent-skills) | Postgres, auth, storage, functions trên Neon | Không | Bật theo dự án, đăng nhập Neon |
+| [firebase](https://github.com/firebase/agent-skills) | Auth, Firestore, Hosting và các dịch vụ Firebase | Không | Bật theo dự án, Node.js, đăng nhập Firebase |
 
 `design` khai báo sẵn MCP server cho Slack, Linear, Asana, Atlassian, Intercom và vài dịch vụ khác. Các skill chạy được mà không cần đăng nhập chúng. Hai server Gmail và Google Calendar luôn báo lỗi kết nối vì plugin để trống địa chỉ, có thể bỏ qua.
 
@@ -163,9 +168,26 @@ Plugin đồng bộ từ tài khoản claude.ai, bật ở phần cài đặt pl
 - **figma**: đọc và tạo thiết kế Figma, chuyển thiết kế thành code. Cần đăng nhập Figma.
 - **game-ui-design**: thiết kế giao diện game.
 
-Mỗi plugin đang bật đều tốn thêm token ở mọi phiên. Nên tắt `neon-postgres` hoặc `firebase` khi dự án không dùng tới.
+Mỗi plugin đang bật đều tốn thêm token ở mọi phiên, nên chỉ bật ở cấp toàn máy những plugin dùng thường xuyên.
 
-Quản lý plugin trong terminal, cần Claude Code CLI:
+### Bật Neon hoặc Firebase trong một dự án
+
+Thêm vào `.claude/settings.local.json` của dự án, chỉ giữ dòng cần dùng, rồi mở phiên mới:
+
+```json
+{
+  "enabledPlugins": {
+    "neon-postgres@neon": true,
+    "firebase@firebase": true
+  }
+}
+```
+
+Nếu file đã có nội dung, gộp thêm phần `enabledPlugins`, không ghi đè.
+
+### Quản lý plugin
+
+Chạy trong terminal, cần Claude Code CLI:
 
 ```text
 claude plugin update <plugin>@<marketplace>
